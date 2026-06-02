@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VRUSH — AI-Powered Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05060f;
+  --bg2: #0b0d1e;
+  --bg3: #111428;
+  --card: #131629;
+  --border: rgba(99,118,255,0.15);
+  --border2: rgba(99,118,255,0.3);
+  --accent: #6376ff;
+  --accent2: #a78bfa;
+  --accent3: #38bdf8;
+  --text: #e8eaf6;
+  --muted: #8b93c4;
+  --muted2: #5a6299;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --coral: #f97316;
+  --pink: #ec4899;
+  --font-head: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ===== PAGES ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(5,6,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6376ff, #a78bfa, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+  letter-spacing: -1px;
+}
+
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.nav-links a:hover { color: var(--text); background: rgba(99,118,255,0.1); }
+.nav-links a.active { color: var(--accent); background: rgba(99,118,255,0.12); }
+
+.nav-cta {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 0.5rem 1.25rem !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+.nav-cta:hover { background: #7c8fff !important; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(99,118,255,0.4); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,118,255,0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 60%, rgba(167,139,250,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 80%, rgba(56,189,248,0.1) 0%, transparent 60%);
+}
+
+/* Floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: floatOrb 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.orb1 { width: 400px; height: 400px; background: rgba(99,118,255,0.15); top: 10%; left: -10%; animation-delay: 0s; }
+.orb2 { width: 300px; height: 300px; background: rgba(167,139,250,0.12); top: 60%; right: -5%; animation-delay: -3s; }
+.orb3 { width: 250px; height: 250px; background: rgba(56,189,248,0.1); bottom: 10%; left: 30%; animation-delay: -6s; }
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* Grid pattern */
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(99,118,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,118,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(99,118,255,0.12);
+  border: 1px solid rgba(99,118,255,0.25);
+  border-radius: 100px;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent2);
+  margin-bottom: 1.5rem;
+  animation: fadeSlideUp 0.6s ease both;
+}
+.hero-badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s ease infinite; }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 1.25rem;
+  animation: fadeSlideUp 0.7s 0.1s ease both;
+}
+
+.hero h1 .gradient {
+  background: linear-gradient(135deg, #6376ff 0%, #a78bfa 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  animation: fadeSlideUp 0.7s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeSlideUp 0.7s 0.3s ease both;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.85rem 2rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.btn-primary:hover { background: #7c8fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(99,118,255,0.45); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border2);
+  padding: 0.85rem 2rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-ghost:hover { background: rgba(99,118,255,0.1); border-color: var(--accent); }
+
+/* Stats row */
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  animation: fadeSlideUp 0.7s 0.45s ease both;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6376ff, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; letter-spacing: 0.5px; }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SECTION ===== */
+section { padding: 5rem 3rem; }
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 550px;
+  line-height: 1.7;
+}
+.section-header { margin-bottom: 3rem; }
+
+/* ===== COURSES GRID ===== */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.course-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.course-banner {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.course-banner-icon {
+  font-size: 3rem;
+  z-index: 1;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.4));
+}
+
+.course-body { padding: 1.5rem; }
+.course-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  margin-bottom: 0.75rem;
+}
+.course-card h3 {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.course-card p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+.course-meta {
+  display: flex; align-items: center; gap: 1.25rem;
+  font-size: 0.8rem; color: var(--muted2);
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.course-meta span { display: flex; align-items: center; gap: 0.35rem; }
+
+.course-enroll-btn {
+  width: 100%;
+  background: rgba(99,118,255,0.12);
+  border: 1px solid rgba(99,118,255,0.25);
+  color: var(--accent2);
+  padding: 0.75rem;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+.course-enroll-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Course variants */
+.c-blue .course-banner { background: linear-gradient(135deg, #0f1f3e 0%, #1a3a6e 100%); }
+.c-purple .course-banner { background: linear-gradient(135deg, #1a1033 0%, #2d1a5e 100%); }
+.c-teal .course-banner { background: linear-gradient(135deg, #041f17 0%, #0a3d28 100%); }
+.c-coral .course-banner { background: linear-gradient(135deg, #2a0c00 0%, #4a1800 100%); }
+.c-pink .course-banner { background: linear-gradient(135deg, #2a0a1a 0%, #4a1030 100%); }
+.c-amber .course-banner { background: linear-gradient(135deg, #1f1200 0%, #3d2300 100%); }
+
+.tag-blue { background: rgba(56,130,248,0.15); color: #60a5fa; }
+.tag-purple { background: rgba(139,92,246,0.15); color: #a78bfa; }
+.tag-teal { background: rgba(16,185,129,0.15); color: #34d399; }
+.tag-coral { background: rgba(249,115,22,0.15); color: #fb923c; }
+.tag-pink { background: rgba(236,72,153,0.15); color: #f472b6; }
+.tag-amber { background: rgba(245,158,11,0.15); color: #fbbf24; }
+
+/* ===== COURSE DETAIL PAGE ===== */
+.course-detail-header {
+  padding: 8rem 3rem 3rem;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.back-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  margin-bottom: 2rem;
+  background: none; border: none; font-family: var(--font-body);
+}
+.back-btn:hover { color: var(--accent); }
+
+.detail-tag { display: inline-block; margin-bottom: 1rem; }
+.detail-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.detail-sub { font-size: 1.05rem; color: var(--muted); max-width: 620px; line-height: 1.7; margin-bottom: 2rem; }
+
+.detail-meta-row {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.detail-meta-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+.detail-meta-item strong { color: var(--text); }
+
+.detail-body { padding: 3rem; }
+.detail-grid { display: grid; grid-template-columns: 1fr 360px; gap: 2.5rem; align-items: start; }
+
+.detail-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+.detail-card h2 {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+
+.curriculum-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.curriculum-item:last-child { border-bottom: none; }
+.curriculum-num {
+  width: 28px; height: 28px; background: rgba(99,118,255,0.15);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 600; color: var(--accent); flex-shrink: 0;
+}
+.curriculum-week { font-size: 0.75rem; color: var(--muted); margin-left: auto; white-space: nowrap; }
+
+.outcome-list { list-style: none; }
+.outcome-list li {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.6rem 0; font-size: 0.9rem; color: var(--muted);
+}
+.outcome-list li::before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.price-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  position: sticky;
+  top: 90px;
+}
+.price-card .price {
+  font-family: var(--font-head);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.price-card .price-old {
+  font-size: 1rem;
+  color: var(--muted2);
+  text-decoration: line-through;
+}
+.price-card .discount-badge {
+  display: inline-block;
+  background: rgba(16,185,129,0.15);
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  margin-left: 0.5rem;
+}
+.enroll-cta {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 1rem;
+  border-radius: 10px;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin: 1.25rem 0;
+  letter-spacing: 0.5px;
+}
+.enroll-cta:hover { background: #7c8fff; box-shadow: 0 8px 30px rgba(99,118,255,0.45); }
+
+.includes-list { list-style: none; }
+.includes-list li {
+  display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.5rem 0; font-size: 0.875rem; color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.includes-list li:last-child { border-bottom: none; }
+.includes-list .icon { color: var(--accent2); font-size: 1rem; }
+
+/* ===== FEATURES SECTION ===== */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  transition: all 0.3s;
+}
+.feature-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+.feature-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+.feature-card h3 { font-family: var(--font-head); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.feature-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.testimonial-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+.stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.75rem; }
+.testimonial-card blockquote {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+.reviewer { display: flex; align-items: center; gap: 0.75rem; }
+.reviewer-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.reviewer-name { font-size: 0.875rem; font-weight: 500; }
+.reviewer-role { font-size: 0.775rem; color: var(--muted); }
+
+/* ===== ENROLLMENT MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  animation: modalIn 0.3s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.modal-close {
+  position: absolute; top: 1.25rem; right: 1.25rem;
+  background: none; border: none; color: var(--muted);
+  font-size: 1.5rem; cursor: pointer; line-height: 1;
+}
+.modal-close:hover { color: var(--text); }
+.modal h2 {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.modal p { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.75rem; }
+
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+.form-control {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-control:focus { border-color: var(--accent); }
+.form-control option { background: var(--bg2); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* ===== ADMIN PAGE ===== */
+.admin-layout {
+  display: grid; grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+}
+.admin-sidebar {
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  padding: 2rem 1.25rem;
+  padding-top: 5rem;
+}
+.admin-sidebar .logo { font-size: 1.3rem; display: block; margin-bottom: 0.5rem; }
+.admin-sidebar .role-badge {
+  font-size: 0.7rem;
+  background: rgba(99,118,255,0.15);
+  color: var(--accent);
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+.sidebar-section-label {
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin: 1.5rem 0 0.75rem;
+  padding: 0 0.5rem;
+}
+.sidebar-link {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 0.1rem;
+}
+.sidebar-link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.sidebar-link.active { color: var(--accent2); background: rgba(99,118,255,0.12); }
+.sidebar-link .badge {
+  margin-left: auto;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 100px;
+}
+
+.admin-main { padding: 5rem 2rem 2rem; }
+.admin-panel { display: none; }
+.admin-panel.active { display: block; }
+
+.admin-header { margin-bottom: 2rem; }
+.admin-header h1 {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.admin-header p { font-size: 0.875rem; color: var(--muted); }
+
+/* Metrics row */
+.metrics-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.metric-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.metric-card .metric-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem; }
+.metric-card .metric-val {
+  font-family: var(--font-head);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.metric-card .metric-delta { font-size: 0.75rem; color: var(--green); margin-top: 0.25rem; }
+.metric-card .metric-delta.neg { color: #f87171; }
+
+/* Filters */
+.filter-bar {
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.filter-input {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  outline: none;
+  min-width: 160px;
+}
+.filter-input:focus { border-color: var(--accent); }
+.filter-input::placeholder { color: var(--muted2); }
+.filter-btn {
+  background: rgba(99,118,255,0.12);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  color: var(--accent2);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Table */
+.admin-table-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table thead { background: rgba(99,118,255,0.06); }
+.admin-table th {
+  text-align: left;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.admin-table td {
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+.admin-table tbody tr { transition: background 0.15s; }
+.admin-table tbody tr:hover { background: rgba(99,118,255,0.04); }
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status-pending { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.status-confirmed { background: rgba(16,185,129,0.15); color: #34d399; }
+.status-rejected { background: rgba(239,68,68,0.15); color: #f87171; }
+
+.action-btns { display: flex; gap: 0.5rem; }
+.action-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.action-confirm { background: rgba(16,185,129,0.15); color: #34d399; }
+.action-confirm:hover { background: var(--green); color: #fff; }
+.action-reject { background: rgba(239,68,68,0.12); color: #f87171; }
+.action-reject:hover { background: #ef4444; color: #fff; }
+.action-view { background: rgba(99,118,255,0.12); color: var(--accent2); }
+.action-view:hover { background: var(--accent); color: #fff; }
+
+/* Reason modal */
+.reason-modal {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.reason-modal.open { display: flex; }
+.reason-modal-card {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  animation: modalIn 0.3s ease;
+}
+.reason-modal-card h3 { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.reason-modal-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+textarea.form-control { min-height: 100px; resize: vertical; }
+.reason-actions { display: flex; gap: 0.75rem; margin-top: 1rem; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 3rem 3rem 2rem;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+.footer-brand p { font-size: 0.875rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.65; max-width: 280px; }
+.footer-col h4 { font-family: var(--font-head); font-size: 0.875rem; font-weight: 700; margin-bottom: 1rem; color: var(--text); }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.6rem; }
+.footer-col ul li a { color: var(--muted); font-size: 0.85rem; text-decoration: none; cursor: pointer; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--accent2); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted2);
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Floating particles */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+  z-index: 0;
+}
+@keyframes particleFloat {
+  from { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  to { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.25rem; }
+  section { padding: 3.5rem 1.25rem; }
+  .hero { padding: 5rem 1.25rem 3rem; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .admin-layout { grid-template-columns: 1fr; }
+  .admin-sidebar { padding-top: 5rem; padding-bottom: 1rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .hero-stats { gap: 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  nav .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">VRUSHH</div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a onclick="showPage('courses')" id="nav-courses">Courses</a>
+    <a onclick="showPage('about')" id="nav-about">About</a>
+    <a onclick="showPage('admin')" id="nav-admin">Admin</a>
+    <a onclick="openEnrollModal(null)" class="nav-cta">Enroll Now →</a>
+  </div>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span></span>
+        AI-Powered Education Platform
+      </div>
+      <h1>Learn the <span class="gradient">Skills of Tomorrow</span> — Today</h1>
+      <p>VRUSH delivers cutting-edge courses in Full Stack Development, AI, Data Science, and Cloud Computing — taught by industry experts with real-world curriculum.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('courses')">Browse Courses →</button>
+        <button class="btn-ghost" onclick="openEnrollModal(null)">📋 Apply Now</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Students Enrolled</div></div>
+        <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Expert Courses</div></div>
+        <div class="stat-item"><div class="stat-num">94%</div><div class="stat-label">Placement Rate</div></div>
+        <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY VRUSH -->
+  <section style="background: var(--bg2);">
+    <div class="section-header fade-in">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">Built Different.<br>Designed to Launch Careers.</h2>
+      <p class="section-sub">Our curriculum is built with top hiring companies, ensuring you learn exactly what the industry demands.</p>
+    </div>
+    <div class="features-grid fade-in">
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(99,118,255,0.15);">🧠</div>
+        <h3>AI-Augmented Learning</h3>
+        <p>Personalized learning paths powered by AI that adapts to your pace, strengths, and career goals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(16,185,129,0.15);">🏭</div>
+        <h3>Industry Projects</h3>
+        <p>Every course includes real-world capstone projects reviewed by professionals from top tech companies.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(56,130,248,0.15);">🎯</div>
+        <h3>1-on-1 Mentorship</h3>
+        <p>Get paired with an industry mentor who guides you through projects, interviews, and career decisions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(245,158,11,0.15);">🏆</div>
+        <h3>Verified Certificates</h3>
+        <p>Earn certificates recognized by 500+ companies. Blockchain-verified credentials you can share on LinkedIn.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(236,72,153,0.15);">💼</div>
+        <h3>Career Services</h3>
+        <p>Resume reviews, mock interviews, job referrals, and a hiring network with 200+ partner companies.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon" style="background: rgba(167,139,250,0.15);">🌐</div>
+        <h3>Live Classes + Recordings</h3>
+        <p>Attend live sessions with expert instructors, or watch recordings on your own schedule — always flexible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSE PREVIEW -->
+  <section>
+    <div class="section-header fade-in">
+      <div class="section-label">Our Programs</div>
+      <h2 class="section-title">6 Courses. Infinite Possibilities.</h2>
+      <p class="section-sub">From zero to job-ready. Pick your path and we'll take you all the way.</p>
+    </div>
+    <div class="courses-grid fade-in" id="home-courses-preview"></div>
+    <div style="text-align:center; margin-top:2rem;">
+      <button class="btn-primary" onclick="showPage('courses')">View All Courses →</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section style="background: var(--bg2);">
+    <div class="section-header fade-in">
+      <div class="section-label">Student Stories</div>
+      <h2 class="section-title">Real Results. Real People.</h2>
+    </div>
+    <div class="testimonials-grid fade-in">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"VRUSH's Full Stack course got me a ₹18 LPA offer within 3 months of graduating. The curriculum is incredibly up to date."</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: rgba(99,118,255,0.2); color: var(--accent2);">RK</div>
+          <div><div class="reviewer-name">Rahul Kulkarni</div><div class="reviewer-role">SDE at Zomato</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The AI & ML course was mind-blowing. The instructors are from FAANG and the projects go straight into your portfolio."</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: rgba(16,185,129,0.2); color: #34d399;">PA</div>
+          <div><div class="reviewer-name">Priya Agarwal</div><div class="reviewer-role">ML Engineer at Flipkart</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Data Science with VRUSH changed my life. Went from marketing to landing a data analyst role in 6 months. Best investment ever."</blockquote>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background: rgba(245,158,11,0.2); color: #fbbf24;">SM</div>
+          <div><div class="reviewer-name">Sneha Menon</div><div class="reviewer-role">Data Analyst at Swiggy</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section style="text-align:center; padding: 4rem 2rem; background: linear-gradient(135deg, rgba(99,118,255,0.1) 0%, rgba(167,139,250,0.05) 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="fade-in">
+      <h2 class="section-title" style="margin-bottom:0.75rem;">Ready to Launch Your Tech Career?</h2>
+      <p style="color:var(--muted); margin-bottom:2rem; font-size:1rem;">Join 12,000+ students who transformed their careers with VRUSH.</p>
+      <button class="btn-primary" onclick="openEnrollModal(null)" style="font-size:1rem; padding:1rem 2.5rem;">Start Your Journey →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="font-size:1.5rem;">VRUSH</div>
+        <p>India's most career-focused tech education platform. We train the engineers, data scientists, and cloud architects of tomorrow.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Courses</h4>
+        <ul>
+          <li><a onclick="showCourseDetail('fs-web')">Full Stack Web</a></li>
+          <li><a onclick="showCourseDetail('fs-java')">Full Stack Java</a></li>
+          <li><a onclick="showCourseDetail('aiml')">AI & ML</a></li>
+          <li><a onclick="showCourseDetail('ds')">Data Science</a></li>
+          <li><a onclick="showCourseDetail('da')">Data Analysis</a></li>
+          <li><a onclick="showCourseDetail('cloud')">Cloud Computing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a onclick="showPage('about')">About</a></li>
+          <li><a>Careers</a></li>
+          <li><a>Blog</a></li>
+          <li><a>Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a>Help Center</a></li>
+          <li><a>Community</a></li>
+          <li><a>Contact Us</a></li>
+          <li><a onclick="showPage('admin')">Admin Portal</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 VRUSH Learning Technologies Pvt. Ltd. All rights reserved.</span>
+      <span>🇮🇳 Made in India · Privacy · Terms</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ==================== COURSES PAGE ==================== -->
+<div id="page-courses" class="page">
+  <section style="padding-top: 7rem;">
+    <div class="section-header">
+      <div class="section-label">All Programs</div>
+      <h2 class="section-title">Choose Your Learning Path</h2>
+      <p class="section-sub">Industry-aligned programs with mentorship, projects, and guaranteed placement support.</p>
+    </div>
+    <div class="courses-grid" id="all-courses-grid"></div>
+  </section>
+  <footer>
+    <div class="footer-bottom" style="border: none; padding-top: 0;">
+      <span>© 2025 VRUSH Learning Technologies Pvt. Ltd.</span>
+      <button class="btn-ghost" onclick="showPage('home')" style="font-size:0.8rem; padding:0.4rem 1rem;">← Back to Home</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== COURSE DETAIL PAGE ==================== -->
+<div id="page-detail" class="page">
+  <div class="course-detail-header" id="detail-header">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div id="detail-content"></div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-grid">
+      <div id="detail-left"></div>
+      <div id="detail-right"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div id="page-about" class="page">
+  <section style="padding-top: 7rem; max-width: 860px; margin: 0 auto;">
+    <div class="section-label">About VRUSH</div>
+    <h1 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem);">We're rewriting how India learns tech.</h1>
+    <p style="color:var(--muted); font-size:1.05rem; line-height:1.8; margin: 1.5rem 0;">
+      VRUSH (Velocity, Rigor, Understanding, Skills, Hunger) was founded in 2021 by a team of IIT alumni and ex-Google engineers who saw a massive gap between what colleges teach and what the tech industry actually needs.
+    </p>
+    <p style="color:var(--muted); font-size:1rem; line-height:1.8; margin-bottom: 1.5rem;">
+      Our platform combines live instruction from industry veterans, AI-personalized learning, real project work, and direct hiring pipelines — giving students not just knowledge, but outcomes.
+    </p>
+    <div class="features-grid" style="margin-top: 2rem;">
+      <div class="feature-card"><div class="feature-icon" style="background: rgba(99,118,255,0.15);">🎓</div><h3>IIT Alumni Leadership</h3><p>Founded by engineers from IIT Bombay, IIT Delhi, and ex-FAANG companies.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background: rgba(16,185,129,0.15);">🏢</div><h3>500+ Hiring Partners</h3><p>From startups to Fortune 500 — our network gets you placed, not just educated.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background: rgba(245,158,11,0.15);">📍</div><h3>Pan-India Presence</h3><p>Online-first with physical hubs in Bengaluru, Mumbai, Hyderabad, and Delhi.</p></div>
+    </div>
+    <div style="text-align:center; margin-top:3rem;">
+      <button class="btn-primary" onclick="openEnrollModal(null)">Join VRUSH Today →</button>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== ADMIN PAGE ==================== -->
+<div id="page-admin" class="page">
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <div class="logo">VRUSH</div>
+      <div class="role-badge">Admin Portal</div>
+      <div class="sidebar-section-label">Dashboard</div>
+      <div class="sidebar-link active" onclick="showAdminPanel('overview')">📊 Overview</div>
+      <div class="sidebar-section-label">Registrations</div>
+      <div class="sidebar-link" onclick="showAdminPanel('pending')">⏳ Pending <span class="badge" id="pending-count">7</span></div>
+      <div class="sidebar-link" onclick="showAdminPanel('confirmed')">✅ Confirmed</div>
+      <div class="sidebar-link" onclick="showAdminPanel('rejected')">❌ Rejected</div>
+      <div class="sidebar-section-label">Management</div>
+      <div class="sidebar-link" onclick="showAdminPanel('courses-mgmt')">📚 Courses</div>
+      <div class="sidebar-link" onclick="showPage('home')">🏠 Back to Site</div>
+    </div>
+    <div class="admin-main">
+
+      <!-- Overview Panel -->
+      <div class="admin-panel active" id="admin-overview">
+        <div class="admin-header">
+          <h1>Dashboard Overview</h1>
+          <p>Welcome back, Admin. Here's what's happening today.</p>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-card"><div class="metric-label">Total Registrations</div><div class="metric-val">342</div><div class="metric-delta">↑ 12% this week</div></div>
+          <div class="metric-card"><div class="metric-label">Pending Review</div><div class="metric-val" style="color: #fbbf24;">7</div><div class="metric-delta" style="color: var(--muted);">Needs action</div></div>
+          <div class="metric-card"><div class="metric-label">Confirmed</div><div class="metric-val" style="color: #34d399;">298</div><div class="metric-delta">↑ 8% vs last month</div></div>
+          <div class="metric-card"><div class="metric-label">Rejected</div><div class="metric-val" style="color: #f87171;">37</div><div class="metric-delta neg">↑ 2 this week</div></div>
+          <div class="metric-card"><div class="metric-label">Revenue</div><div class="metric-val">₹84L</div><div class="metric-delta">↑ 23% this month</div></div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Course</th><th>Registrations</th><th>Confirmed</th><th>Revenue</th></tr></thead>
+            <tbody>
+              <tr><td>Full Stack Web Dev</td><td>98</td><td>84</td><td>₹25.2L</td></tr>
+              <tr><td>Full Stack Java Dev</td><td>72</td><td>61</td><td>₹18.3L</td></tr>
+              <tr><td>AI & Machine Learning</td><td>65</td><td>58</td><td>₹20.8L</td></tr>
+              <tr><td>Data Science</td><td>54</td><td>47</td><td>₹11.3L</td></tr>
+              <tr><td>Data Analysis</td><td>32</td><td>28</td><td>₹5.6L</td></tr>
+              <tr><td>Cloud Computing</td><td>21</td><td>20</td><td>₹3.8L</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pending Panel -->
+      <div class="admin-panel" id="admin-pending">
+        <div class="admin-header">
+          <h1>Pending Registrations</h1>
+          <p>Review and take action on student applications awaiting approval.</p>
+        </div>
+        <div class="filter-bar">
+          <input type="text" class="filter-input" placeholder="🔍 Search by name or email..." id="search-pending" oninput="filterTable()">
+          <select class="filter-input" id="filter-course" onchange="filterTable()">
+            <option value="">All Courses</option>
+            <option>Full Stack Web Dev</option>
+            <option>Full Stack Java Dev</option>
+            <option>AI & ML</option>
+            <option>Data Science</option>
+            <option>Data Analysis</option>
+            <option>Cloud Computing</option>
+          </select>
+          <input type="date" class="filter-input" id="filter-date" onchange="filterTable()">
+          <button class="filter-btn" onclick="clearFilters()">Clear Filters</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="pending-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Course</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="pending-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Confirmed Panel -->
+      <div class="admin-panel" id="admin-confirmed">
+        <div class="admin-header"><h1>Confirmed Registrations</h1><p>Students who have been successfully enrolled.</p></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Course</th><th>Date</th><th>Reason</th></tr></thead>
+          <tbody id="confirmed-tbody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- Rejected Panel -->
+      <div class="admin-panel" id="admin-rejected">
+        <div class="admin-header"><h1>Rejected Registrations</h1><p>Applications that have been declined with reasons.</p></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Course</th><th>Date</th><th>Reason</th></tr></thead>
+          <tbody id="rejected-tbody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- Courses Mgmt Panel -->
+      <div class="admin-panel" id="admin-courses-mgmt">
+        <div class="admin-header"><h1>Course Management</h1><p>Manage course listings and details.</p></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table"><thead><tr><th>Course</th><th>Duration</th><th>Fee</th><th>Students</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Full Stack Web Dev</strong></td><td>6 months</td><td>₹30,000</td><td>98</td><td><span class="status-badge status-confirmed">Active</span></td><td><div class="action-btns"><button class="action-btn action-view">Edit</button></div></td></tr>
+            <tr><td><strong>Full Stack Java Dev</strong></td><td>6 months</td><td>₹30,000</td><td>72</td><td><span class="status-badge status-confirmed">Active</span></td><td><div class="action-btns"><button class="action-btn action-view">Edit</button></div></td></tr>
+            <tr><td><strong>AI & ML</strong></td><td>8 months</td><td>₹40,000</td><td>65</td><td><span class="status-badge status-confirmed">Active</span></td><td><div class="action-btns"><button class="action-btn action-view">Edit</button></div></td></tr>
+            <tr><td><strong>Data Science</strong></td><td>6 months</td><td>₹25,000</td><td>54</td><td><span class="status-badge status-confirmed">Active</span></td><td><div class="action-btns"><button class="action-btn action-view">Edit</button></div></td></tr>
+            <tr><td><strong>Data Analysis</strong></td><td>4 months</td><td>₹20,000</td><td>32</td><td><span class="status-badge status-confirmed">Active</span></td><td><div class="action-btns"><button class="action-btn action-view">Edit</button></div></td></tr>
+            <tr><td><strong>Cloud Computing</strong></td><td>5 months</td><td>₹22,000</td><td>21</td><td><span class="status-badge status-confirmed">Active</span></td><td><div class="action-btns"><button class="action-btn action-view">Edit</button></div></td></tr>
+          </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== ENROLLMENT MODAL ===== -->
+<div class="modal-overlay" id="enrollModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeEnrollModal()">×</button>
+    <h2>🚀 Apply to VRUSH</h2>
+    <p>Fill in your details below. Our team will contact you within 24 hours.</p>
+    <div class="form-row">
+      <div class="form-group"><label>FIRST NAME</label><input class="form-control" type="text" placeholder="Rahul"></div>
+      <div class="form-group"><label>LAST NAME</label><input class="form-control" type="text" placeholder="Sharma"></div>
+    </div>
+    <div class="form-group"><label>EMAIL ADDRESS</label><input class="form-control" type="email" placeholder="rahul@email.com"></div>
+    <div class="form-group"><label>PHONE NUMBER</label><input class="form-control" type="tel" placeholder="+91 98765 43210"></div>
+    <div class="form-group">
+      <label>SELECT COURSE</label>
+      <select class="form-control" id="modal-course-select">
+        <option value="">Choose a course...</option>
+        <option>Full Stack Web Developer</option>
+        <option>Full Stack Java Developer</option>
+        <option>AI & Machine Learning</option>
+        <option>Data Science</option>
+        <option>Data Analysis</option>
+        <option>Cloud Computing</option>
+      </select>
+    </div>
+    <div class="form-group"><label>HIGHEST EDUCATION</label>
+      <select class="form-control">
+        <option>Bachelor's Degree</option>
+        <option>Master's Degree</option>
+        <option>Diploma</option>
+        <option>12th Grade / HSC</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="submitEnrollment()">Submit Application →</button>
+  </div>
+</div>
+
+<!-- ===== REASON MODAL ===== -->
+<div class="reason-modal" id="reasonModal">
+  <div class="reason-modal-card">
+    <h3 id="reason-modal-title">Add Reason</h3>
+    <p id="reason-modal-desc">Please provide a reason for this action.</p>
+    <textarea class="form-control" id="reason-text" placeholder="Enter reason here..."></textarea>
+    <div class="reason-actions">
+      <button class="btn-primary" style="flex:1; justify-content:center;" onclick="submitReason()">Confirm</button>
+      <button class="btn-ghost" style="flex:1; justify-content:center;" onclick="closeReasonModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const courses = [
+  {
+    id: 'fs-web',
+    title: 'Full Stack Web Developer',
+    tag: 'Web Dev', tagClass: 'tag-blue',
+    colorClass: 'c-blue',
+    icon: '💻',
+    duration: '6 months', level: 'Beginner to Advanced', students: '3,200+', rating: '4.9',
+    fee: '₹30,000', feeOld: '₹45,000', discount: '33% OFF',
+    shortDesc: 'Master React, Node.js, MongoDB & more. Build 10+ real-world projects.',
+    fullDesc: 'Become a job-ready Full Stack Web Developer with our industry-crafted curriculum. Learn to build complete web applications from front-end to back-end, deploy them to the cloud, and work in modern development teams using Git, CI/CD, and agile practices.',
+    curriculum: [
+      { week: 'Week 1-3', topic: 'HTML5, CSS3 & Responsive Design — Flexbox, Grid, Media Queries' },
+      { week: 'Week 4-6', topic: 'JavaScript ES6+ — Functions, Promises, Async/Await, DOM API' },
+      { week: 'Week 7-10', topic: 'React.js — Components, Hooks, Redux, React Router, Context API' },
+      { week: 'Week 11-13', topic: 'Node.js & Express.js — REST APIs, Middleware, Authentication (JWT)' },
+      { week: 'Week 14-16', topic: 'MongoDB & Mongoose — CRUD, Aggregation, Schema Design' },
+      { week: 'Week 17-19', topic: 'DevOps & Deployment — Docker, AWS EC2, Nginx, CI/CD with GitHub Actions' },
+      { week: 'Week 20-24', topic: 'Capstone Projects — 3 full-stack apps + portfolio & interview prep' },
+    ],
+    outcomes: ['Build and deploy complete web applications', 'Work with REST APIs and databases', 'Use modern tooling: Git, Docker, CI/CD', 'Pass technical interviews at top companies', 'Build a portfolio of 10+ projects', 'Collaborate in an agile team environment'],
+    includes: ['💡 200+ hours of live instruction', '📝 500+ coding exercises', '🎯 10 capstone projects', '🏆 Verified certification', '💼 Career placement support', '♾️ Lifetime access to recordings']
+  },
+  {
+    id: 'fs-java',
+    title: 'Full Stack Java Developer',
+    tag: 'Java Dev', tagClass: 'tag-coral',
+    colorClass: 'c-coral',
+    icon: '☕',
+    duration: '6 months', level: 'Beginner to Advanced', students: '2,100+', rating: '4.8',
+    fee: '₹30,000', feeOld: '₹48,000', discount: '38% OFF',
+    shortDesc: 'Java, Spring Boot, Hibernate, Angular & Microservices — enterprise-grade.',
+    fullDesc: 'Master enterprise Java development from OOP fundamentals to microservices architecture. Build scalable, secure backend systems with Spring Boot and create dynamic frontends with Angular — all skills needed for backend and full-stack roles in India\'s top IT companies.',
+    curriculum: [
+      { week: 'Week 1-3', topic: 'Core Java — OOP, Collections, Generics, Exception Handling, I/O' },
+      { week: 'Week 4-6', topic: 'Advanced Java — JDBC, Servlets, JSP, Maven, Multi-threading' },
+      { week: 'Week 7-10', topic: 'Spring Framework — Spring Core, Spring MVC, Spring Security, REST' },
+      { week: 'Week 11-14', topic: 'Spring Boot & Hibernate — JPA, ORM, Spring Data, PostgreSQL' },
+      { week: 'Week 15-18', topic: 'Angular — TypeScript, Components, Services, HTTP Client, Routing' },
+      { week: 'Week 19-21', topic: 'Microservices — Spring Cloud, Eureka, API Gateway, Kafka' },
+      { week: 'Week 22-24', topic: 'Capstone — Enterprise app, deployment on AWS, interview coaching' },
+    ],
+    outcomes: ['Develop enterprise Java applications end to end', 'Design and consume RESTful APIs', 'Build microservices with Spring Cloud', 'Use Hibernate/JPA for database operations', 'Pass Java developer interviews at MNCs', 'Deploy applications on AWS/Azure'],
+    includes: ['💡 220+ hours of live instruction', '📝 400+ coding challenges', '🎯 8 enterprise projects', '🏆 Java & Spring certification', '💼 MNC hiring network access', '♾️ Lifetime access to recordings']
+  },
+  {
+    id: 'aiml',
+    title: 'AI & Machine Learning',
+    tag: 'AI / ML', tagClass: 'tag-purple',
+    colorClass: 'c-purple',
+    icon: '🤖',
+    duration: '8 months', level: 'Intermediate', students: '1,800+', rating: '4.9',
+    fee: '₹40,000', feeOld: '₹65,000', discount: '38% OFF',
+    shortDesc: 'Python, TensorFlow, NLP, Computer Vision & MLOps. Become an AI engineer.',
+    fullDesc: 'A comprehensive program to take you from Python fundamentals all the way to deploying production-grade machine learning systems. Cover supervised and unsupervised learning, deep learning, NLP, computer vision, and MLOps with real datasets from Kaggle and industry partners.',
+    curriculum: [
+      { week: 'Week 1-3', topic: 'Python for ML — NumPy, Pandas, Matplotlib, Seaborn, Jupyter' },
+      { week: 'Week 4-6', topic: 'Statistics & Linear Algebra — Probability, Hypothesis Testing, Matrices' },
+      { week: 'Week 7-10', topic: 'Core ML — Regression, Classification, SVM, Decision Trees, Ensemble Methods' },
+      { week: 'Week 11-14', topic: 'Deep Learning — Neural Networks, CNNs, RNNs, LSTM with TensorFlow/Keras' },
+      { week: 'Week 15-18', topic: 'NLP — Text Processing, Transformers, BERT, GPT fine-tuning' },
+      { week: 'Week 19-21', topic: 'Computer Vision — OpenCV, YOLO, Image Segmentation, GANs' },
+      { week: 'Week 22-24', topic: 'MLOps — Model serving, FastAPI, Docker, MLflow, AWS SageMaker' },
+      { week: 'Week 25-32', topic: 'Capstone — 4 industry ML projects + Kaggle competition participation' },
+    ],
+    outcomes: ['Build and deploy ML models from scratch', 'Work with deep learning frameworks (TF, PyTorch)', 'Process and model text with NLP and Transformers', 'Design computer vision pipelines', 'Manage ML lifecycles with MLOps tools', 'Win Kaggle competitions and build AI portfolio'],
+    includes: ['💡 300+ hours of live sessions', '📝 Kaggle-certified datasets', '🎯 4 industry capstone projects', '🏆 AI Engineer certification', '💼 FAANG interview prep', '♾️ Private Discord community']
+  },
+  {
+    id: 'ds',
+    title: 'Data Science',
+    tag: 'Data Sci', tagClass: 'tag-teal',
+    colorClass: 'c-teal',
+    icon: '📊',
+    duration: '6 months', level: 'Beginner to Advanced', students: '2,400+', rating: '4.8',
+    fee: '₹25,000', feeOld: '₹40,000', discount: '38% OFF',
+    shortDesc: 'Python, SQL, statistics, EDA, predictive modeling & business storytelling.',
+    fullDesc: 'Transform raw data into business decisions. This course teaches the entire data science workflow: data collection, cleaning, exploration, statistical modeling, machine learning, and communication of insights. Perfect for those targeting roles at analytics-driven companies.',
+    curriculum: [
+      { week: 'Week 1-2', topic: 'Python Basics — Syntax, Data Structures, Control Flow, Functions' },
+      { week: 'Week 3-4', topic: 'SQL & Database Design — Joins, Subqueries, CTEs, Indexing' },
+      { week: 'Week 5-7', topic: 'Data Wrangling — Pandas, Data Cleaning, Feature Engineering' },
+      { week: 'Week 8-10', topic: 'Exploratory Data Analysis — Univariate, Bivariate, Outlier Detection' },
+      { week: 'Week 11-14', topic: 'Statistical Modeling — Linear/Logistic Regression, A/B Testing, Bayesian' },
+      { week: 'Week 15-18', topic: 'Machine Learning — Scikit-learn, Cross-validation, Hyperparameter Tuning' },
+      { week: 'Week 19-21', topic: 'Data Visualization — Tableau, Power BI, Plotly dashboards' },
+      { week: 'Week 22-24', topic: 'Capstone & Storytelling — Business case studies + presentation skills' },
+    ],
+    outcomes: ['Collect, clean, and analyze large datasets', 'Build statistical and ML models for prediction', 'Visualize insights with Tableau and Power BI', 'Run A/B tests and communicate results', 'Answer business questions with data', 'Build a portfolio of real data projects'],
+    includes: ['💡 200+ hours of instruction', '📝 Real company datasets', '🎯 6 end-to-end data projects', '🏆 Data Science certification', '💼 Analytics job placement', '📊 Tableau & Power BI licenses']
+  },
+  {
+    id: 'da',
+    title: 'Data Analysis',
+    tag: 'Analytics', tagClass: 'tag-amber',
+    colorClass: 'c-amber',
+    icon: '📈',
+    duration: '4 months', level: 'Beginner Friendly', students: '1,100+', rating: '4.7',
+    fee: '₹20,000', feeOld: '₹32,000', discount: '38% OFF',
+    shortDesc: 'Excel, SQL, Python basics & visualization. Perfect for career switchers.',
+    fullDesc: 'The fastest path to becoming a data analyst. Start with Excel, progress through SQL and Python, and master business intelligence tools. Ideal for professionals from finance, marketing, or operations who want to make data-driven decisions and transition into analytics roles.',
+    curriculum: [
+      { week: 'Week 1-2', topic: 'Advanced Excel — Pivot Tables, VLOOKUP, Power Query, Charts' },
+      { week: 'Week 3-5', topic: 'SQL — SELECT, Joins, Aggregations, Window Functions, CTEs' },
+      { week: 'Week 6-8', topic: 'Python for Analysis — Pandas, NumPy, Basic Visualization' },
+      { week: 'Week 9-11', topic: 'Business Intelligence — Tableau Public, Power BI Desktop' },
+      { week: 'Week 12-14', topic: 'Statistics — Descriptive Stats, Correlation, A/B Testing Basics' },
+      { week: 'Week 15-16', topic: 'Capstone — 3 business analysis case studies + dashboard projects' },
+    ],
+    outcomes: ['Analyze data with Excel, SQL, and Python', 'Build interactive dashboards in Tableau & Power BI', 'Apply basic statistics to business problems', 'Communicate insights to non-technical stakeholders', 'Automate reports with Python scripts', 'Land analyst roles with 0–2 years experience'],
+    includes: ['💡 130+ hours of instruction', '📝 Excel & SQL exercises', '🎯 3 business case studies', '🏆 Data Analyst certification', '💼 Placement in analytics firms', '📊 Tableau Public license']
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud Computing',
+    tag: 'Cloud', tagClass: 'tag-pink',
+    colorClass: 'c-pink',
+    icon: '☁️',
+    duration: '5 months', level: 'Intermediate', students: '900+', rating: '4.8',
+    fee: '₹22,000', feeOld: '₹38,000', discount: '42% OFF',
+    shortDesc: 'AWS, Azure, GCP, DevOps, Kubernetes & Terraform. Cloud-certified fast.',
+    fullDesc: 'Master cloud infrastructure and DevOps practices. This course prepares you for AWS, Azure, and GCP certifications while teaching you to design, deploy, and manage cloud architectures. Perfect for developers and sysadmins looking to move into cloud engineering roles.',
+    curriculum: [
+      { week: 'Week 1-2', topic: 'Cloud Fundamentals — IaaS, PaaS, SaaS, Networking, Security Basics' },
+      { week: 'Week 3-6', topic: 'AWS Core — EC2, S3, RDS, Lambda, VPC, IAM, CloudFormation' },
+      { week: 'Week 7-9', topic: 'Azure & GCP — Key services, comparisons, multi-cloud strategy' },
+      { week: 'Week 10-12', topic: 'DevOps — Git, Jenkins, GitHub Actions, Ansible, Terraform (IaC)' },
+      { week: 'Week 13-15', topic: 'Containers & Orchestration — Docker, Kubernetes, Helm, EKS' },
+      { week: 'Week 16-20', topic: 'Architecture & Capstone — Cloud design patterns, cost optimization, certification prep' },
+    ],
+    outcomes: ['Pass AWS Solutions Architect Associate exam', 'Design resilient, cost-optimized cloud architectures', 'Automate infrastructure with Terraform', 'Manage containers at scale with Kubernetes', 'Build CI/CD pipelines end to end', 'Handle cloud security and compliance'],
+    includes: ['💡 160+ hours of instruction', '📝 AWS sandbox environments', '🎯 5 cloud architecture projects', '🏆 AWS exam voucher included', '💼 DevOps hiring pipeline', '☁️ Azure & GCP credits']
+  }
+];
+
+// Admin registrations data
+let pendingRegs = [
+  { id: 1, name: 'Ananya Krishnan', email: 'ananya@gmail.com', course: 'AI & ML', date: '2025-12-01', status: 'pending' },
+  { id: 2, name: 'Vikram Nair', email: 'vikram.n@yahoo.com', course: 'Full Stack Web Dev', date: '2025-12-02', status: 'pending' },
+  { id: 3, name: 'Deepika Rao', email: 'deepika.rao@outlook.com', course: 'Data Science', date: '2025-12-03', status: 'pending' },
+  { id: 4, name: 'Arjun Singh', email: 'arjun.s@gmail.com', course: 'Cloud Computing', date: '2025-12-03', status: 'pending' },
+  { id: 5, name: 'Pooja Desai', email: 'pooja.d@gmail.com', course: 'Full Stack Java Dev', date: '2025-12-04', status: 'pending' },
+  { id: 6, name: 'Rohan Mehta', email: 'rohan.m@hotmail.com', course: 'Data Analysis', date: '2025-12-05', status: 'pending' },
+  { id: 7, name: 'Kavitha Pillai', email: 'kavitha@gmail.com', course: 'AI & ML', date: '2025-12-05', status: 'pending' },
+];
+let confirmedRegs = [
+  { id: 8, name: 'Sanjay Kumar', email: 'sanjay.k@gmail.com', course: 'Full Stack Web Dev', date: '2025-11-20', reason: 'Strong background in HTML/CSS, motivated candidate' },
+  { id: 9, name: 'Divya Sharma', email: 'divya.s@gmail.com', course: 'Data Science', date: '2025-11-22', reason: 'Math background, excellent communication skills' },
+  { id: 10, name: 'Karan Joshi', email: 'karan.j@gmail.com', course: 'AI & ML', date: '2025-11-25', reason: 'Python experience, clear career goal' },
+];
+let rejectedRegs = [
+  { id: 11, name: 'Test User', email: 'test@test.com', course: 'Cloud Computing', date: '2025-11-15', reason: 'Incomplete application, invalid email address provided' },
+  { id: 12, name: 'Fake Applicant', email: 'fake@fake.com', course: 'Data Analysis', date: '2025-11-18', reason: 'Duplicate application — already enrolled in another batch' },
+];
+
+let actionTarget = null;
+let actionType = null;
+let prevPage = 'home';
+
+// ==================== PAGE ROUTING ====================
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+  initFadeIn();
+}
+
+function goBack() {
+  showPage(prevPage);
+}
+
+// ==================== RENDER COURSES ====================
+function renderCourseCard(course, container) {
+  const card = document.createElement('div');
+  card.className = 'course-card ' + course.colorClass;
+  card.innerHTML = `
+    <div class="course-banner"><div class="course-banner-icon">${course.icon}</div></div>
+    <div class="course-body">
+      <span class="course-tag ${course.tagClass}">${course.tag}</span>
+      <h3>${course.title}</h3>
+      <p>${course.shortDesc}</p>
+      <div class="course-meta">
+        <span>⏱ ${course.duration}</span>
+        <span>👥 ${course.students}</span>
+        <span>⭐ ${course.rating}</span>
+      </div>
+      <button class="course-enroll-btn" onclick="showCourseDetail('${course.id}')">View Course & Enroll</button>
+    </div>`;
+  document.getElementById(container).appendChild(card);
+}
+
+function initCourses() {
+  const homeGrid = document.getElementById('home-courses-preview');
+  const allGrid = document.getElementById('all-courses-grid');
+  if (homeGrid && homeGrid.children.length === 0) {
+    courses.forEach(c => renderCourseCard(c, 'home-courses-preview'));
+  }
+  if (allGrid && allGrid.children.length === 0) {
+    courses.forEach(c => renderCourseCard(c, 'all-courses-grid'));
+  }
+}
+
+// ==================== COURSE DETAIL ====================
+function showCourseDetail(id) {
+  prevPage = document.querySelector('.page.active')?.id.replace('page-', '') || 'home';
+  const course = courses.find(c => c.id === id);
+  if (!course) return;
+
+  document.getElementById('detail-content').innerHTML = `
+    <span class="course-tag ${course.tagClass} detail-tag">${course.tag}</span>
+    <h1 class="detail-title">${course.icon} ${course.title}</h1>
+    <p class="detail-sub">${course.fullDesc}</p>
+    <div class="detail-meta-row">
+      <div class="detail-meta-item">⏱ <strong>${course.duration}</strong></div>
+      <div class="detail-meta-item">🎯 <strong>${course.level}</strong></div>
+      <div class="detail-meta-item">👥 <strong>${course.students} enrolled</strong></div>
+      <div class="detail-meta-item">⭐ <strong>${course.rating}/5</strong></div>
+    </div>`;
+
+  const curriculumHTML = course.curriculum.map((item, i) => `
+    <div class="curriculum-item">
+      <div class="curriculum-num">${i + 1}</div>
+      <span>${item.topic}</span>
+      <span class="curriculum-week">${item.week}</span>
+    </div>`).join('');
+
+  const outcomesHTML = course.outcomes.map(o => `<li>${o}</li>`).join('');
+
+  document.getElementById('detail-left').innerHTML = `
+    <div class="detail-card">
+      <h2>📚 Curriculum</h2>
+      ${curriculumHTML}
+    </div>
+    <div class="detail-card">
+      <h2>🎯 What You'll Learn</h2>
+      <ul class="outcome-list">${outcomesHTML}</ul>
+    </div>`;
+
+  const includesHTML = course.includes.map(item => `
+    <li><span class="icon">${item.split(' ')[0]}</span>${item.slice(item.indexOf(' ') + 1)}</li>`).join('');
+
+  document.getElementById('detail-right').innerHTML = `
+    <div class="price-card">
+      <div style="display:flex; align-items:baseline; gap:0.5rem; margin-bottom:0.25rem;">
+        <div class="price">${course.fee}</div>
+        <div class="price-old">${course.feeOld}</div>
+        <span class="discount-badge">${course.discount}</span>
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:1rem;">One-time payment · No hidden fees</p>
+      <button class="enroll-cta" onclick="openEnrollModal('${course.id}')">Enroll Now — ${course.fee}</button>
+      <p style="font-size:0.75rem; color:var(--muted); text-align:center; margin-bottom:1.25rem;">🔒 Secure payment · 7-day money-back guarantee</p>
+      <ul class="includes-list">${includesHTML}</ul>
+    </div>`;
+
+  showPage('detail');
+}
+
+// ==================== ENROLLMENT MODAL ====================
+function openEnrollModal(courseId) {
+  if (courseId) {
+    const course = courses.find(c => c.id === courseId);
+    if (course) {
+      document.getElementById('modal-course-select').value = course.title;
+    }
+  }
+  document.getElementById('enrollModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEnrollModal() {
+  document.getElementById('enrollModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitEnrollment() {
+  closeEnrollModal();
+  // Add to pending list for demo
+  const newReg = {
+    id: Date.now(),
+    name: 'New Student',
+    email: 'student@email.com',
+    course: document.getElementById('modal-course-select').value || 'Full Stack Web Dev',
+    date: new Date().toISOString().split('T')[0],
+    status: 'pending'
+  };
+  pendingRegs.unshift(newReg);
+  updatePendingCount();
+  renderPendingTable();
+  alert('✅ Application submitted! Our team will contact you within 24 hours.');
+}
+
+document.getElementById('enrollModal').addEventListener('click', function(e) {
+  if (e.target === this) closeEnrollModal();
+});
+
+// ==================== ADMIN ====================
+function showAdminPanel(panel) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('admin-' + panel).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (panel === 'pending') renderPendingTable();
+  if (panel === 'confirmed') renderConfirmedTable();
+  if (panel === 'rejected') renderRejectedTable();
+}
+
+function renderPendingTable(filtered) {
+  const data = filtered || pendingRegs;
+  const tbody = document.getElementById('pending-tbody');
+  tbody.innerHTML = data.map(r => `
+    <tr id="row-${r.id}">
+      <td><strong>${r.name}</strong></td>
+      <td style="color:var(--muted)">${r.email}</td>
+      <td>${r.course}</td>
+      <td style="color:var(--muted)">${r.date}</td>
+      <td><span class="status-badge status-pending">⏳ Pending</span></td>
+      <td><div class="action-btns">
+        <button class="action-btn action-confirm" onclick="takeAction(${r.id}, 'confirm')">✅ Confirm</button>
+        <button class="action-btn action-reject" onclick="takeAction(${r.id}, 'reject')">❌ Reject</button>
+      </div></td>
+    </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:2rem">No pending registrations</td></tr>';
+}
+
+function renderConfirmedTable() {
+  const tbody = document.getElementById('confirmed-tbody');
+  tbody.innerHTML = confirmedRegs.map(r => `
+    <tr>
+      <td><strong>${r.name}</strong></td>
+      <td style="color:var(--muted)">${r.email}</td>
+      <td>${r.course}</td>
+      <td style="color:var(--muted)">${r.date}</td>
+      <td style="color:var(--green); font-size:0.8rem">${r.reason}</td>
+    </tr>`).join('');
+}
+
+function renderRejectedTable() {
+  const tbody = document.getElementById('rejected-tbody');
+  tbody.innerHTML = rejectedRegs.map(r => `
+    <tr>
+      <td><strong>${r.name}</strong></td>
+      <td style="color:var(--muted)">${r.email}</td>
+      <td>${r.course}</td>
+      <td style="color:var(--muted)">${r.date}</td>
+      <td style="color:#f87171; font-size:0.8rem">${r.reason}</td>
+    </tr>`).join('');
+}
+
+function takeAction(id, type) {
+  actionTarget = id;
+  actionType = type;
+  const modal = document.getElementById('reasonModal');
+  document.getElementById('reason-modal-title').textContent = type === 'confirm' ? '✅ Confirm Registration' : '❌ Reject Registration';
+  document.getElementById('reason-modal-desc').textContent = type === 'confirm'
+    ? 'Add a note for confirming this student (optional).'
+    : 'Provide a reason for rejecting this application.';
+  document.getElementById('reason-text').value = '';
+  modal.classList.add('open');
+}
+
+function closeReasonModal() {
+  document.getElementById('reasonModal').classList.remove('open');
+  actionTarget = null; actionType = null;
+}
+
+function submitReason() {
+  const reason = document.getElementById('reason-text').value.trim() || (actionType === 'confirm' ? 'Approved by admin' : 'Does not meet requirements');
+  const reg = pendingRegs.find(r => r.id === actionTarget);
+  if (!reg) return closeReasonModal();
+
+  pendingRegs = pendingRegs.filter(r => r.id !== actionTarget);
+  reg.reason = reason;
+
+  if (actionType === 'confirm') {
+    confirmedRegs.unshift(reg);
+  } else {
+    rejectedRegs.unshift(reg);
+  }
+
+  updatePendingCount();
+  renderPendingTable();
+  closeReasonModal();
+}
+
+function updatePendingCount() {
+  document.getElementById('pending-count').textContent = pendingRegs.length;
+}
+
+function filterTable() {
+  const search = document.getElementById('search-pending').value.toLowerCase();
+  const course = document.getElementById('filter-course').value;
+  const date = document.getElementById('filter-date').value;
+  const filtered = pendingRegs.filter(r => {
+    const matchSearch = !search || r.name.toLowerCase().includes(search) || r.email.toLowerCase().includes(search);
+    const matchCourse = !course || r.course.includes(course.replace('Full Stack Web Dev', 'Full Stack Web Dev'));
+    const matchDate = !date || r.date === date;
+    return matchSearch && matchCourse && matchDate;
+  });
+  renderPendingTable(filtered);
+}
+
+function clearFilters() {
+  document.getElementById('search-pending').value = '';
+  document.getElementById('filter-course').value = '';
+  document.getElementById('filter-date').value = '';
+  renderPendingTable();
+}
+
+// ==================== FADE IN OBSERVER ====================
+function initFadeIn() {
+  setTimeout(() => {
+    const els = document.querySelectorAll('.page.active .fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    els.forEach(el => { el.classList.remove('visible'); observer.observe(el); });
+  }, 50);
+}
+
+// ==================== INIT ====================
+initCourses();
+initFadeIn();
+renderPendingTable();
+</script>
+</body>
+</html>
